@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A professional, responsive image gallery with category filtering, search, and a beautiful full-screen lightbox modal.">
+  <title>VisualVault // Creative Portfolio & Image Gallery</title>
+  
+  <!-- Google Fonts - Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  
+  <!-- Decorative Background Glows -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  
+  <div class="app-container">
+    
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+          <h1>Visual<span>Vault</span></h1>
+        </div>
+        <p class="tagline">Curated moments captured in time</p>
+      </div>
+      
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <!-- Search Box -->
+        <div class="search-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search images, categories, artists..." aria-label="Search images">
+          <button id="clearSearch" class="clear-search-btn" aria-label="Clear search" style="display: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        
+        <!-- Camera Trigger -->
+        <button id="openCameraBtn" class="camera-trigger-btn" aria-label="Open camera interface">
+          <svg class="camera-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+          <span>Snap Photo</span>
+        </button>
+      </div>
+    </header>
+    
+    <!-- Filter Navigation -->
+    <nav class="filter-navigation" aria-label="Image category filters">
+      <div class="filter-chips-container">
+        <button class="filter-chip active" data-category="all">
+          <span>All Works</span>
+          <span class="chip-count" id="count-all">0</span>
+        </button>
+        <button class="filter-chip" data-category="nature">
+          <span>Nature</span>
+          <span class="chip-count" id="count-nature">0</span>
+        </button>
+        <button class="filter-chip" data-category="travel">
+          <span>Travel</span>
+          <span class="chip-count" id="count-travel">0</span>
+        </button>
+        <button class="filter-chip" data-category="technology">
+          <span>Technology</span>
+          <span class="chip-count" id="count-technology">0</span>
+        </button>
+        <button class="filter-chip" data-category="animals">
+          <span>Animals</span>
+          <span class="chip-count" id="count-animals">0</span>
+        </button>
+        <button class="filter-chip" data-category="captured">
+          <span>Captured</span>
+          <span class="chip-count" id="count-captured">0</span>
+        </button>
+        <button class="filter-chip" data-category="archived">
+          <span>Archived</span>
+          <span class="chip-count" id="count-archived">0</span>
+        </button>
+      </div>
+    </nav>
+    
+    <!-- Gallery Grid -->
+    <main class="gallery-wrapper">
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Rendered via JS -->
+      </div>
+      
+      <!-- Scroll Sentinel for Infinite Scrolling (2000+ images support) -->
+      <div id="scrollSentinel" style="height: 10px; margin-top: 20px; width: 100%; pointer-events: none;"></div>
+      
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <div class="empty-state-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+        </div>
+        <h3>No matches found</h3>
+        <p>Try checking your spelling or selecting a different category.</p>
+        <button class="reset-filter-btn" id="resetFilters">Reset Filters</button>
+      </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 VisualVault. Developed with HTML5, CSS3, &amp; JavaScript.</p>
+    </footer>
+  </div>
+  
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image lightbox container">
+    <!-- Overlay backdrop blur -->
+    <div class="lightbox-overlay" id="lightboxOverlay"></div>
+    
+    <div class="lightbox-container">
+      
+      <!-- Close Button -->
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      
+      <!-- Navigation Prev -->
+      <button class="lightbox-nav nav-prev" id="lightboxPrev" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      
+      <!-- Center Image and Info Section -->
+      <div class="lightbox-content">
+        <div class="lightbox-image-wrapper">
+          <img src="" alt="" id="lightboxImage">
+          <div class="lightbox-loader" id="lightboxLoader">
+            <div class="spinner"></div>
+          </div>
+        </div>
+        
+        <!-- Info Drawer -->
+        <div class="lightbox-info" id="lightboxInfo">
+          <div class="lightbox-info-header">
+            <span class="lightbox-category" id="lightboxCategory">Category</span>
+            <h2 class="lightbox-title" id="lightboxTitle">Image Title</h2>
+          </div>
+          <p class="lightbox-desc" id="lightboxDesc">Detailed description goes here...</p>
+          <div class="lightbox-meta">
+            <span class="lightbox-author" id="lightboxAuthor">By Artist Name</span>
+            <a href="" id="lightboxDownload" target="_blank" rel="noopener noreferrer" class="download-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Full Size</span>
+            </a>
+          </div>
+
+          <!-- Action Buttons Row -->
+          <div class="lb-actions">
+            <button id="lbEditBtn" class="lb-action-btn" aria-label="Edit image details" title="Edit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+              <span>Edit</span>
+            </button>
+            <button id="lbArchiveBtn" class="lb-action-btn" aria-label="Archive image" title="Archive">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="21 8 21 21 3 21 3 8"></polyline>
+                <rect x="1" y="3" width="22" height="5"></rect>
+                <line x1="10" y1="12" x2="14" y2="12"></line>
+              </svg>
+              <span>Archive</span>
+            </button>
+            <button id="lbFilterBtn" class="lb-action-btn" aria-label="Apply image filters" title="Filters">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="6" x2="20" y2="6"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+                <line x1="11" y1="18" x2="13" y2="18"></line>
+              </svg>
+              <span>Filters</span>
+            </button>
+            <button id="lbDeleteBtn" class="lb-action-btn lb-action-delete" aria-label="Delete image" title="Delete">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+              </svg>
+              <span>Delete</span>
+            </button>
+          </div>
+
+          <!-- Edit Panel -->
+          <div class="lb-panel lb-edit-panel" id="lbEditPanel" hidden>
+            <div class="lb-panel-header">
+              <h3 class="lb-panel-title">Edit Details</h3>
+              <button class="lb-panel-close" id="lbEditClose" aria-label="Close edit panel">✕</button>
+            </div>
+            <div class="lb-edit-form">
+              <label class="lb-label" for="editTitleInput">Title</label>
+              <input class="lb-input" type="text" id="editTitleInput" placeholder="Image title...">
+              <label class="lb-label" for="editDescInput">Description</label>
+              <textarea class="lb-textarea" id="editDescInput" rows="3" placeholder="Description..."></textarea>
+              <label class="lb-label" for="editCategorySelect">Category</label>
+              <select class="lb-select" id="editCategorySelect">
+                <option value="nature">Nature</option>
+                <option value="travel">Travel</option>
+                <option value="technology">Technology</option>
+                <option value="animals">Animals</option>
+                <option value="captured">Captured</option>
+                <option value="archived">Archived</option>
+              </select>
+              <div class="lb-edit-actions">
+                <button class="lb-save-btn" id="saveEditBtn">Save Changes</button>
+                <button class="lb-cancel-btn" id="cancelEditBtn">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Panel -->
+          <div class="lb-panel lb-filter-panel" id="lbFilterPanel" hidden>
+            <div class="lb-panel-header">
+              <h3 class="lb-panel-title">Image Filters</h3>
+              <button class="lb-panel-close" id="lbFilterClose" aria-label="Close filter panel">✕</button>
+            </div>
+            <div class="lb-filter-sliders">
+              <div class="lb-slider-row">
+                <label class="lb-label">Brightness <span class="lb-slider-val" id="brightnessVal">100%</span></label>
+                <input class="lb-slider" type="range" id="filterBrightness" min="0" max="200" value="100">
+              </div>
+              <div class="lb-slider-row">
+                <label class="lb-label">Contrast <span class="lb-slider-val" id="contrastVal">100%</span></label>
+                <input class="lb-slider" type="range" id="filterContrast" min="0" max="200" value="100">
+              </div>
+              <div class="lb-slider-row">
+                <label class="lb-label">Saturation <span class="lb-slider-val" id="saturationVal">100%</span></label>
+                <input class="lb-slider" type="range" id="filterSaturation" min="0" max="200" value="100">
+              </div>
+              <div class="lb-slider-row">
+                <label class="lb-label">Grayscale <span class="lb-slider-val" id="grayscaleVal">0%</span></label>
+                <input class="lb-slider" type="range" id="filterGrayscale" min="0" max="100" value="0">
+              </div>
+              <div class="lb-slider-row">
+                <label class="lb-label">Sepia <span class="lb-slider-val" id="sepiaVal">0%</span></label>
+                <input class="lb-slider" type="range" id="filterSepia" min="0" max="100" value="0">
+              </div>
+              <div class="lb-slider-row">
+                <label class="lb-label">Blur <span class="lb-slider-val" id="blurVal">0px</span></label>
+                <input class="lb-slider" type="range" id="filterBlur" min="0" max="20" value="0">
+              </div>
+              <button class="lb-reset-filters-btn" id="resetFiltersBtn">Reset All Filters</button>
+            </div>
+          </div>
+
+        </div><!-- end lightbox-info -->
+      </div>
+      
+      <!-- Navigation Next -->
+      <button class="lightbox-nav nav-next" id="lightboxNext" aria-label="Next image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+      
+      <!-- Keyboard controls indicator (for desktops) -->
+      <div class="keyboard-indicators">
+        <span class="key-badge"><kbd>◂</kbd> Prev</span>
+        <span class="key-badge"><kbd>▸</kbd> Next</span>
+        <span class="key-badge"><kbd>ESC</kbd> Close</span>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Camera Modal -->
+  <div class="camera-modal" id="cameraModal" aria-hidden="true" role="dialog" aria-label="Camera Capture Screen">
+    <div class="camera-overlay" id="cameraOverlay"></div>
+    <div class="camera-container">
+      
+      <!-- Close Button -->
+      <button class="camera-close" id="cameraClose" aria-label="Close camera">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <h2 class="camera-modal-title">Live Camera Capture</h2>
+
+      <div class="camera-feed-wrapper">
+        <video id="cameraVideo" autoplay playsinline></video>
+        <canvas id="cameraCanvas" style="display: none;"></canvas>
+        <div class="camera-placeholder" id="cameraPlaceholder">
+          <div class="spinner"></div>
+          <p id="cameraStatusText">Requesting webcam permission...</p>
+        </div>
+      </div>
+
+      <div class="camera-controls">
+        <div class="camera-select-wrapper">
+          <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+          <select id="cameraSourceSelect" class="camera-select" aria-label="Select camera device">
+            <option value="">Detecting cameras...</option>
+          </select>
+        </div>
+
+        <button id="captureBtn" class="capture-btn" disabled aria-label="Capture photo">
+          <span class="shutter-circle"></span>
+          <span>Capture Photo</span>
+        </button>
+      </div>
+
+      <!-- Divider -->
+      <div class="camera-divider">
+        <span class="camera-divider-line"></span>
+        <span class="camera-divider-label">or</span>
+        <span class="camera-divider-line"></span>
+      </div>
+
+      <!-- Upload from Browser -->
+      <div class="upload-area" id="uploadArea">
+        <input type="file" id="uploadFileInput" accept="image/*" multiple hidden aria-label="Upload images from device">
+        <button id="uploadBtn" class="upload-btn" aria-label="Upload photos from device">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>Upload from Device</span>
+        </button>
+        <p class="upload-hint">Supports JPG, PNG, GIF, WEBP — multiple files allowed</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- JavaScript Code -->
+  <script src="app.js"></script>
+</body>
+</html>
